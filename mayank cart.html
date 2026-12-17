@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAYANK — Luxury Fashion, Lifestyle &amp; Living</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07080d',
+              900: '#0d1018',
+              800: '#141824',
+              700: '#1d2333',
+            },
+            gold: {
+              300: '#f3d999',
+              400: '#e5bd67',
+              500: '#d4a243',
+              600: '#b8852b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Luxury Backgrounds, Animations & Scrollbars */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Animated Royal Obsidian & Midnight Mesh Hero Background */
+    .hero-luxury-bg {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(212, 162, 67, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(99, 102, 241, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 60% 85%, rgba(184, 133, 43, 0.16) 0%, transparent 50%),
+        linear-gradient(135deg, #06070c 0%, #0e1322 48%, #151226 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-luxury-bg::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        transparent 0deg,
+        rgba(212, 162, 67, 0.08) 60deg,
+        transparent 120deg,
+        rgba(129, 140, 248, 0.07) 210deg,
+        transparent 300deg
+      );
+      animation: rotateAura 28s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotateAura {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Subtle Dot Grid Texture */
+    .luxury-grid-pattern {
+      background-image: radial-gradient(rgba(212, 162, 67, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Glassmorphic Sticky Header */
+    .glass-nav {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Product Card Image Hover Zoom */
+    .product-card:hover .product-img {
+      transform: scale(1.07);
+    }
+
+    .product-card:hover .quick-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gold Shimmer Text */
+    .text-gold-gradient {
+      background: linear-gradient(120deg, #f6e2b3 0%, #d4a243 50%, #f3d999 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 162, 67, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 162, 67, 0.6);
+    }
+
+    /* Toast Slide-in Animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-gold-500/30 selection:text-gold-400">
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-gradient-to-r from-obsidian-950 via-obsidian-800 to-obsidian-950 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+        <span>Luxury Season Sale: Use code <button onclick="copyCoupon('MAYANK20')" class="font-bold text-gold-400 underline underline-offset-2 hover:text-gold-300 cursor-pointer">MAYANK20</button> for flat 20% OFF</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-slate-400">
+        <span>1,200+ Curated Products</span>
+        <span>•</span>
+        <span>Complimentary Express Shipping over ₹1,999</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY GLASSMORPHIC HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/85 dark:bg-obsidian-950/85 border-b border-slate-200/80 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+
+        <!-- Left: Mobile Menu Button + Brand Logo -->
+        <div class="flex items-center gap-3">
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu"
+            class="lg:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group text-left">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/25">
+              <span class="font-serif font-bold text-obsidian-950 text-lg sm:text-xl">M</span>
+            </div>
+            <div>
+              <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.18em] text-slate-900 dark:text-white group-hover:text-gold-500 transition">MAYANK</span>
+              <span class="block text-[9px] uppercase tracking-[0.28em] text-slate-500 dark:text-gold-400/80 -mt-1">Atelier &amp; Living</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Center: Primary Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium" id="desktop-nav">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-xl hover:text-gold-500 transition">Home</button>
+          <button data-nav="shop" onclick="navigateTo('shop')" class="nav-link px-3 py-2 rounded-xl hover:text-gold-500 transition">All Products</button>
+          <button data-nav="men" onclick="navigateTo('men')" class="nav-link px-3 py-2 rounded-xl hover:text-gold-500 transition">Men</button>
+          <button data-nav="women" onclick="navigateTo('women')" class="nav-link px-3 py-2 rounded-xl hover:text-gold-500 transition">Women</button>
+          <button data-nav="kids" onclick="navigateTo('kids')" class="nav-link px-3 py-2 rounded-xl hover:text-gold-500 transition">Kids</button>
+          <button data-nav="electronics" onclick="navigateTo('electronics')" class="nav-link px-3 py-2 rounded-xl hover:text-gold-500 transition">Electronics</button>
+          <button data-nav="home-living" onclick="navigateTo('home-living')" class="nav-link px-3 py-2 rounded-xl hover:text-gold-500 transition">Home</button>
+          <button data-nav="flash-sale" onclick="navigateTo('flash-sale')" class="nav-link px-3 py-2 rounded-xl text-rose-500 dark:text-rose-400 font-semibold hover:bg-rose-500/10 transition">Flash Sale</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3 py-2 rounded-xl hover:text-gold-500 transition">About</button>
+        </nav>
+
+        <!-- Right: Search, Theme Toggle, Wishlist, Cart -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Quick Search Trigger -->
+          <div class="hidden md:flex items-center relative">
+            <input type="text" id="header-search" placeholder="Search 1,200+ items..."
+              onkeydown="if(event.key==='Enter'){ quickHeaderSearch(); }"
+              class="w-40 xl:w-52 pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500 transition" />
+            <svg onclick="quickHeaderSearch()" class="w-4 h-4 text-slate-400 absolute left-3 cursor-pointer" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+
+          <!-- Dark / Light Theme Toggle -->
+          <button onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode" title="Toggle Theme"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-gold-500/50 text-slate-700 dark:text-gold-300 transition">
+            <svg id="theme-icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 7.66l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+            </svg>
+          </button>
+
+          <!-- Wishlist Button -->
+          <button onclick="navigateTo('wishlist')" aria-label="Wishlist"
+            class="relative p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-gold-500/50 text-slate-700 dark:text-slate-200 transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span id="wishlist-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="navigateTo('cart')" aria-label="Shopping Cart"
+            class="relative flex items-center gap-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-obsidian-950 font-semibold text-xs sm:text-sm shadow-lg shadow-gold-500/20 transition">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Bag</span>
+            <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian-950 text-gold-400 text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileMenu()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative w-72 max-w-[85vw] h-full bg-white dark:bg-obsidian-900 shadow-2xl border-r border-slate-200 dark:border-white/10 p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-serif text-xl font-bold tracking-[0.18em] text-gold-500">MAYANK</span>
+          <button onclick="toggleMobileMenu()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="mb-5 relative">
+          <input type="text" id="mobile-search" placeholder="Search 1,200+ products..."
+            onkeydown="if(event.key==='Enter'){ quickMobileSearch(); }"
+            class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500" />
+          <svg onclick="quickMobileSearch()" class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+
+        <nav class="space-y-1 text-sm font-medium">
+          <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Home</button>
+          <button onclick="navigateTo('shop'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">All Products (1,200+)</button>
+          <button onclick="navigateTo('men'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Men's Store</button>
+          <button onclick="navigateTo('women'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Women's Store</button>
+          <button onclick="navigateTo('kids'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Kids &amp; Family</button>
+          <button onclick="navigateTo('electronics'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Electronics &amp; Gadgets</button>
+          <button onclick="navigateTo('home-living'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Home &amp; Living</button>
+          <button onclick="navigateTo('flash-sale'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl text-rose-500 font-semibold hover:bg-rose-500/10">Flash Sale &amp; Hot Deals</button>
+          <button onclick="navigateTo('wishlist'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">My Wishlist</button>
+          <button onclick="navigateTo('cart'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Shopping Bag &amp; Checkout</button>
+          <button onclick="navigateTo('about'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">About Mayank &amp; Contact</button>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-slate-200 dark:border-white/10 text-xs text-slate-500">
+        MAYANK Luxury E-Commerce • India
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN DYNAMIC PAGE CONTAINER ==================== -->
+  <main id="app-root" class="flex-1 w-full"></main>
+
+  <!-- ==================== LUXURY FOOTER ==================== -->
+  <footer class="bg-obsidian-950 text-slate-300 border-t border-white/10 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand Info -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+              <span class="font-serif font-bold text-obsidian-950 text-lg">M</span>
+            </div>
+            <span class="font-serif text-2xl font-bold tracking-[0.18em] text-white">MAYANK</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-5">
+            India's premier destination for bespoke luxury fashion, artisanal ethnic wear, modern electronics, and curated home living. Over 1,200+ authenticated products.
+          </p>
+          <div class="flex items-center gap-2 text-xs text-gold-400">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">100% Authentic</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">14-Day Returns</span>
+          </div>
+        </div>
+
+        <!-- Shop Links -->
+        <div>
+          <h4 class="font-serif text-white text-lg mb-4">Collections</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button onclick="navigateTo('shop')" class="hover:text-gold-400 transition">All 1,200+ Products</button></li>
+            <li><button onclick="navigateTo('men')" class="hover:text-gold-400 transition">Men's Atelier</button></li>
+            <li><button onclick="navigateTo('women')" class="hover:text-gold-400 transition">Women's Couture</button></li>
+            <li><button onclick="navigateTo('kids')" class="hover:text-gold-400 transition">Kids &amp; Family</button></li>
+            <li><button onclick="navigateTo('electronics')" class="hover:text-gold-400 transition">Electronics &amp; Gadgets</button></li>
+            <li><button onclick="navigateTo('home-living')" class="hover:text-gold-400 transition">Home &amp; Living</button></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-serif text-white text-lg mb-4">Customer Care</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button onclick="navigateTo('flash-sale')" class="hover:text-gold-400 transition">Flash Sale &amp; Coupons</button></li>
+            <li><button onclick="navigateTo('wishlist')" class="hover:text-gold-400 transition">My Wishlist</button></li>
+            <li><button onclick="navigateTo('cart')" class="hover:text-gold-400 transition">Shopping Bag &amp; Checkout</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-gold-400 transition">About Mayank</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-gold-400 transition">Store Locations &amp; Contact</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-serif text-white text-lg mb-4">The Mayank Circle</h4>
+          <p class="text-sm text-slate-400 mb-4">Subscribe for private previews, seasonal lookbooks, and exclusive member codes.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input type="email" required placeholder="Enter your email"
+              class="flex-1 px-3.5 py-2.5 text-sm rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-semibold text-sm transition">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; 2026 MAYANK Luxury Retail Pvt. Ltd. All rights reserved.</p>
+        <p>Crafted with precision • Mumbai • New Delhi • Bengaluru • Indore</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. CATALOG GENERATOR: 1,200 UNIQUE PRODUCTS (MYK-1001 to MYK-2200)
+       ========================================================================= */
+    const CATEGORY_CONFIG = [
+      {
+        category: "Men's Fashion",
+        slug: "men",
+        count: 200,
+        subcategories: [
+          {
+            name: "Shirts",
+            items: ["Oxford Dress Shirt", "Linen Mandarin Shirt", "Silk Blend Evening Shirt", "Tailored Poplin Shirt", "Twill Casual Shirt"],
+            priceRange: [1299, 4999],
+            sizes: ["S", "M", "L", "XL", "XXL"],
+            images: [
+              "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Kurtas & Ethnic",
+            items: ["Royal Silk Kurta", "Chikankari Festive Kurta", "Nehru Jacket Set", "Bandhgala Sherwani", "Embroidered Pathani Kurta"],
+            priceRange: [1899, 12999],
+            sizes: ["S", "M", "L", "XL", "XXL"],
+            images: [
+              "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Blazers & Jackets",
+            items: ["Structured Wool Blazer", "Suede Bomber Jacket", "Velvet Tuxedo Jacket", "Double-Breasted Blazer", "Quilted Leather Jacket"],
+            priceRange: [3499, 14999],
+            sizes: ["38", "40", "42", "44"],
+            images: [
+              "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Denim & Trousers",
+            items: ["Selvedge Slim Jeans", "Pleated Tailored Trousers", "Stretch Chino Pants", "Tapered Wool Trousers", "Artisan Indigo Denim"],
+            priceRange: [1599, 5499],
+            sizes: ["30", "32", "34", "36", "38"],
+            images: [
+              "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80"
+            ]
+          }
+        ]
+      },
+      {
+        category: "Women's Fashion",
+        slug: "women",
+        count: 200,
+        subcategories: [
+          {
+            name: "Dresses & Gowns",
+            items: ["Satin Evening Gown", "Pleated Midi Dress", "Floral Organza Dress", "Velvet Cocktail Dress", "Wrap Silk Maxi Dress"],
+            priceRange: [2199, 11999],
+            sizes: ["XS", "S", "M", "L", "XL"],
+            images: [
+              "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Sarees & Ethnic",
+            items: ["Banarasi Silk Saree", "Kanjivaram Zari Saree", "Anarkali Festive Set", "Chanderi Embroidered Kurti", "Organza Lehenga Choli"],
+            priceRange: [2499, 18999],
+            sizes: ["Free Size", "S", "M", "L", "XL"],
+            images: [
+              "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Tops & Blouses",
+            items: ["Silk Draped Blouse", "Cashmere Knit Top", "Lace Trim Peplum Top", "Tailored Linen Shirt", "Ribbed Mock-Neck Top"],
+            priceRange: [1199, 4499],
+            sizes: ["XS", "S", "M", "L", "XL"],
+            images: [
+              "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Luxury Handbags",
+            items: ["Quilted Leather Tote", "Structured Saddle Bag", "Gold-Clasp Clutch", "Artisan Crossbody Bag", "Suede Bucket Bag"],
+            priceRange: [2499, 12999],
+            sizes: ["One Size"],
+            images: [
+              "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80"
+            ]
+          }
+        ]
+      },
+      {
+        category: "Kids & Family",
+        slug: "kids",
+        count: 150,
+        subcategories: [
+          {
+            name: "Boys Wear",
+            items: ["Festive Kurta Pajama", "Organic Cotton Polo", "Denim Dungaree Set", "Checked Flannel Shirt", "Smart Linen Blazer"],
+            priceRange: [799, 3299],
+            sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"],
+            images: [
+              "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Girls Wear",
+            items: ["Tulle Party Frock", "Embroidered Lehenga Set", "Floral Cotton Sundress", "Knit Cardigan Set", "Velvet Festive Dress"],
+            priceRange: [899, 3899],
+            sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"],
+            images: [
+              "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Family Sets",
+            items: ["Matching Festive Combo", "Organic Loungewear Set", "Holiday Resort Co-ord", "Winter Knit Family Pack"],
+            priceRange: [2499, 7999],
+            sizes: ["Family S", "Family M", "Family L"],
+            images: [
+              "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=600&q=80"
+            ]
+          }
+        ]
+      },
+      {
+        category: "Footwear",
+        slug: "footwear",
+        count: 150,
+        subcategories: [
+          {
+            name: "Sneakers",
+            items: ["Italian Leather Sneaker", "Chunky Runner Sneaker", "Minimalist Court Shoe", "Suede High-Top Sneaker"],
+            priceRange: [2299, 8999],
+            sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"],
+            images: [
+              "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Formal & Loafers",
+            items: ["Handcrafted Oxford Shoe", "Penny Leather Loafer", "Velvet Tassel Loafer", "Double Monk Strap Shoe"],
+            priceRange: [2999, 9999],
+            sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10"],
+            images: [
+              "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Heels & Ethnic",
+            items: ["Stiletto Ankle Strap", "Block Heel Mule", "Embroidered Kolhapuri", "Zari Bridal Jutti"],
+            priceRange: [1499, 5999],
+            sizes: ["UK 4", "UK 5", "UK 6", "UK 7", "UK 8"],
+            images: [
+              "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?auto=format&fit=crop&w=600&q=80"
+            ]
+          }
+        ]
+      },
+      {
+        category: "Watches & Accessories",
+        slug: "accessories",
+        count: 130,
+        subcategories: [
+          {
+            name: "Luxury Watches",
+            items: ["Chronograph Steel Watch", "Automatic Skeleton Watch", "Rose Gold Mesh Watch", "Sapphire Dress Timepiece"],
+            priceRange: [3999, 24999],
+            sizes: ["40mm", "42mm", "44mm"],
+            images: [
+              "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Eyewear & Belts",
+            items: ["Polarized Aviator Shades", "Acetate Wayfarer Frame", "Full-Grain Leather Belt", "Silk Jacquard Pocket Square"],
+            priceRange: [1299, 6499],
+            sizes: ["One Size"],
+            images: [
+              "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80"
+            ]
+          }
+        ]
+      },
+      {
+        category: "Grooming & Beauty",
+        slug: "beauty",
+        count: 120,
+        subcategories: [
+          {
+            name: "Fragrances",
+            items: ["Oud Royale Eau de Parfum", "Saffron & Amber Elixir", "Vetiver Noir Cologne", "Rose Damascena Mist"],
+            priceRange: [1899, 8999],
+            sizes: ["50ml", "100ml"],
+            images: [
+              "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Skincare & Grooming",
+            items: ["24K Gold Radiance Serum", "Botanical Night Cream", "Cedarwood Beard Oil", "Hydrating Clay Mask"],
+            priceRange: [799, 4299],
+            sizes: ["30ml", "50ml", "100ml"],
+            images: [
+              "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80"
+            ]
+          }
+        ]
+      },
+      {
+        category: "Electronics & Gadgets",
+        slug: "electronics",
+        count: 125,
+        subcategories: [
+          {
+            name: "Audio & Headphones",
+            items: ["ANC Studio Headphones", "Hi-Res Wireless Earbuds", "Acoustic Bluetooth Speaker", "Reference Planar Headset"],
+            priceRange: [2499, 29999],
+            sizes: ["Standard"],
+            images: [
+              "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Smartwatches & Tech",
+            items: ["AMOLED Pro Smartwatch", "Titanium Fitness Band", "MagSafe Leather Charger", "Mechanical Wireless Keyboard"],
+            priceRange: [2999, 24999],
+            sizes: ["Standard"],
+            images: [
+              "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80"
+            ]
+          }
+        ]
+      },
+      {
+        category: "Home & Living",
+        slug: "home-living",
+        count: 125,
+        subcategories: [
+          {
+            name: "Lighting & Decor",
+            items: ["Brass Table Lamp", "Handblown Ceramic Vase", "Sculptural Wall Mirror", "Artisan Soy Wax Candle"],
+            priceRange: [1199, 9499],
+            sizes: ["Standard"],
+            images: [
+              "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&q=80"
+            ]
+          },
+          {
+            name: "Furnishings & Bedding",
+            items: ["Egyptian Cotton Bedsheet", "Handwoven Wool Rug", "Velvet Cushion Cover Set", "Cashmere Throw Blanket"],
+            priceRange: [1499, 14999],
+            sizes: ["Queen", "King", "Standard"],
+            images: [
+              "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80"
+            ]
+          }
+        ]
+      }
+    ];
+
+    const BRANDS = [
+      "Mayank Signature", "Mayank Atelier", "Royal Loom", "Aurelia Luxe",
+      "Urban Drift", "Maison Mayank", "Zenith Tech", "Virasat Heritage",
+      "Noir & Gold", "Solstice Living", "Kala Studio", "Crown & Craft"
+    ];
+
+    const ADJECTIVES = [
+      "Imperial", "Signature", "Artisan", "Heritage", "Velvet", "Sovereign",
+      "Minimalist", "Luxe", "Bespoke", "Regal", "Contemporary", "Classic",
+      "Atelier", "Executive", "Prestige", "Botanical", "Obsidian", "Ivory"
+    ];
+
+    const COLORS = [
+      { name: "Obsidian Black", hex: "#111827" },
+      { name: "Royal Gold", hex: "#d4a243" },
+      { name: "Midnight Navy", hex: "#1e3a8a" },
+      { name: "Ivory Cream", hex: "#f5f5dc" },
+      { name: "Emerald", hex: "#065f46" },
+      { name: "Burgundy", hex: "#7f1d1d" },
+      { name: "Slate Grey", hex: "#475569" }
+    ];
+
+    // Deterministic pseudo-random helper so catalog stays consistent across reloads
+    function seededRandom(seed) {
+      let x = Math.sin(seed * 9301 + 49297) * 233280;
+      return x - Math.floor(x);
+    }
+
+    function generateCatalog() {
+      const catalog = [];
+      let idNum = 1001;
+
+      CATEGORY_CONFIG.forEach((catObj) => {
+        for (let i = 0; i < catObj.count; i++) {
+          const seed = idNum * 17;
+          const sub = catObj.subcategories[i % catObj.subcategories.length];
+          const baseItem = sub.items[Math.floor(seededRandom(seed + 1) * sub.items.length)];
+          const adj = ADJECTIVES[Math.floor(seededRandom(seed + 2) * ADJECTIVES.length)];
+          const brand = BRANDS[Math.floor(seededRandom(seed + 3) * BRANDS.length)];
+
+          const minP = sub.priceRange[0];
+          const maxP = sub.priceRange[1];
+          const rawPrice = Math.round((minP + seededRandom(seed + 4) * (maxP - minP)) / 50) * 50 - 1;
+          const discount = Math.floor(15 + seededRandom(seed + 5) * 61); // 15% to 75%
+          const mrp = Math.round((rawPrice / (1 - discount / 100)) / 50) * 50 - 1;
+
+          const rating = Number((3.8 + seededRandom(seed + 6) * 1.2).toFixed(1));
+          const reviews = Math.floor(18 + seededRandom(seed + 7) * 1450);
+          const stockCount = Math.floor(2 + seededRandom(seed + 8) * 45);
+          const image = sub.images[i % sub.images.length];
+
+          // Pick 3 available colors
+          const startC = i % COLORS.length;
+          const itemColors = [
+            COLORS[startC],
+            COLORS[(startC + 2) % COLORS.length],
+            COLORS[(startC + 4) % COLORS.length]
+          ];
+
+          catalog.push({
+            id: `MYK-${idNum}`,
+            name: `${adj} ${baseItem} #${(i % 99) + 1}`,
+            brand,
+            category: catObj.category,
+            categorySlug: catObj.slug,
+            subcategory: sub.name,
+            price: rawPrice,
+            mrp,
+            discount,
+            rating,
+            reviews,
+            stock: stockCount < 8 ? `Only ${stockCount} left` : "In Stock",
+            stockCount,
+            sizes: sub.sizes,
+            colors: itemColors,
+            image,
+            description: `Crafted with meticulous attention to detail by ${brand}, this ${adj.toLowerCase()} ${baseItem.toLowerCase()} blends timeless Indian luxury with contemporary elegance. Designed for superior comfort, durability, and an unmistakable presence.`,
+            specs: [
+              `SKU: MYK-${idNum}`,
+              `Collection: ${catObj.category} / ${sub.name}`,
+              `Finish: Premium ${adj} Grade`,
+              `Authenticity: 100% Verified Mayank Atelier Quality`,
+              `Care: Specialist Care Recommended`
+            ]
+          });
+          idNum++;
+        }
+      });
+
+      return catalog;
+    }
+
+    const PRODUCTS = generateCatalog(); // 1,200 unique products (MYK-1001 to MYK-2200)
+
+    /* =========================================================================
+       2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       ========================================================================= */
+    const state = {
+      currentPage: 'home',
+      selectedProductId: null,
+      cart: JSON.parse(localStorage.getItem('mayank_cart') || '[]'),
+      wishlist: JSON.parse(localStorage.getItem('mayank_wishlist') || '[]'),
+      coupon: null,
+      orderSuccess: null,
+      shopFilters: {
+        search: '',
+        category: 'All',
+        subcategory: 'All',
+        maxPrice: 30000,
+        minDiscount: 0,
+        sort: 'featured',
+        page: 1,
+        perPage: 24
+      },
+      categoryPageState: {
+        subcategory: 'All',
+        sort: 'featured',
+        page: 1
+      },
+      pdpSelection: {
+        size: null,
+        color: null,
+        qty: 1
+      }
+    };
+
+    function saveState() {
+      localStorage.setItem('mayank_cart', JSON.stringify(state.cart));
+      localStorage.setItem('mayank_wishlist', JSON.stringify(state.wishlist));
+      updateHeaderBadges();
+    }
+
+    function updateHeaderBadges() {
+      const cartCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const wishCount = state.wishlist.length;
+      const cartEl = document.getElementById('cart-badge');
+      const wishEl = document.getElementById('wishlist-badge');
+      if (cartEl) cartEl.textContent = cartCount;
+      if (wishEl) {
+        wishEl.textContent = wishCount;
+        wishEl.classList.toggle('hidden', wishCount === 0);
+      }
+    }
+
+    /* =========================================================================
+       3. UTILITIES: CURRENCY, TOASTS, CLIPBOARD, THEME, FALLBACK IMAGE
+       ========================================================================= */
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    function imgFallback(el, title) {
+      el.onerror = null;
+      const safe = encodeURIComponent((title || 'MAYANK').slice(0, 18));
+      el.src = `https://placehold.co/600x720/141824/d4a243?text=${safe}`;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white border-rose-400/30'
+        : 'bg-obsidian-900 dark:bg-obsidian-800 text-white border-gold-500/40';
+      toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl text-sm ${colors}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-white' : 'bg-gold-400'}"></span>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    function copyCoupon(code) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = code;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(`Coupon "${code}" copied! Apply it at checkout.`);
+      } catch (e) {
+        showToast(`Use coupon code: ${code}`);
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('mayank_theme', isDark ? 'dark' : 'light');
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem('mayank_theme');
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+    }
+
+    /* =========================================================================
+       4. CART & WISHLIST ACTIONS
+       ========================================================================= */
+    function addToCart(productId, qty = 1, size = null, color = null) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const chosenSize = size || prod.sizes[0];
+      const chosenColor = color || prod.colors[0].name;
+
+      const existing = state.cart.find(
+        item => item.id === productId && item.size === chosenSize && item.color === chosenColor
+      );
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ id: productId, qty, size: chosenSize, color: chosenColor });
+      }
+      saveState();
+      showToast(`Added "${prod.name}" to your bag.`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveState();
+      renderPage();
+    }
+
+    function removeFromCart(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      showToast('Item removed from bag.');
+      renderPage();
+    }
+
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast(`Removed from wishlist.`);
+      } else {
+        state.wishlist.push(productId);
+        showToast(`Saved "${prod ? prod.name : 'item'}" to wishlist.`);
+      }
+      saveState();
+      renderPage();
+    }
+
+    /* =========================================================================
+       5. NAVIGATION & ROUTING (12 DISTINCT PAGES)
+       ========================================================================= */
+    function navigateTo(page, param = null) {
+      state.currentPage = page;
+      state.orderSuccess = null;
+
+      if (page === 'product' && param) {
+        state.selectedProductId = param;
+        const prod = PRODUCTS.find(p => p.id === param);
+        if (prod) {
+          state.pdpSelection = {
+            size: prod.sizes[0],
+            color: prod.colors[0].name,
+            qty: 1
+          };
+        }
+      }
+
+      if (['men', 'women', 'kids', 'electronics', 'home-living', 'flash-sale'].includes(page)) {
+        state.categoryPageState = { subcategory: 'All', sort: 'featured', page: 1 };
+      }
+
+      updateActiveNav();
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateActiveNav() {
+      document.querySelectorAll('#desktop-nav .nav-link').forEach(btn => {
+        const isActive = btn.dataset.nav === state.currentPage;
+        btn.classList.toggle('bg-gold-500/15', isActive);
+        btn.classList.toggle('text-gold-500', isActive);
+      });
+    }
+
+    function quickHeaderSearch() {
+      const val = document.getElementById('header-search').value.trim();
+      state.shopFilters.search = val;
+      state.shopFilters.page = 1;
+      navigateTo('shop');
+    }
+
+    function quickMobileSearch() {
+      const val = document.getElementById('mobile-search').value.trim();
+      state.shopFilters.search = val;
+      state.shopFilters.page = 1;
+      toggleMobileMenu();
+      navigateTo('shop');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to The Mayank Circle! Check your inbox for 15% OFF.');
+    }
+
+    /* =========================================================================
+       6. REUSABLE PRODUCT CARD COMPONENT
+       ========================================================================= */
+    function renderProductCard(p) {
+      const isWished = state.wishlist.includes(p.id);
+      return `
+        <div class="product-card group bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-gold-500/10 hover:border-gold-500/40 transition-all duration-300 flex flex-col">
+          <div class="relative aspect-[4/5] overflow-hidden bg-slate-100 dark:bg-obsidian-800 cursor-pointer" onclick="navigateTo('product', '${p.id}')">
+            <img src="${p.image}" alt="${p.name}" loading="lazy"
+              onerror="imgFallback(this, '${p.name.replace(/'/g, '')}')"
+              class="product-img w-full h-full object-cover transition-transform duration-500" />
+
+            <!-- Discount Badge -->
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-obsidian-950/85 text-gold-400 backdrop-blur-md border border-gold-500/30">
+              ${p.discount}% OFF
+            </span>
+
+            <!-- Wishlist Heart -->
+            <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" aria-label="Toggle Wishlist"
+              class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 dark:bg-obsidian-950/80 backdrop-blur-md flex items-center justify-center shadow hover:scale-110 transition">
+              <svg class="w-4 h-4 ${isWished ? 'text-rose-500 fill-rose-500' : 'text-slate-700 dark:text-slate-200'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </button>
+
+            <!-- Quick Add Overlay -->
+            <div class="quick-actions opacity-0 translate-y-2 transition-all duration-300 absolute inset-x-3 bottom-3">
+              <button onclick="event.stopPropagation(); addToCart('${p.id}')"
+                class="w-full py-2.5 rounded-xl bg-obsidian-950/90 hover:bg-gold-500 text-white hover:text-obsidian-950 font-semibold text-xs backdrop-blur-md transition shadow-lg">
+                + Quick Add to Bag
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600 dark:text-gold-400 truncate">${p.brand}</span>
+                <span class="flex items-center gap-1 text-xs font-medium text-amber-500 shrink-0">
+                  ★ ${p.rating} <span class="text-slate-400 text-[10px]">(${p.reviews})</span>
+                </span>
+              </div>
+              <h3 onclick="navigateTo('product', '${p.id}')"
+                class="font-medium text-sm text-slate-900 dark:text-slate-100 line-clamp-1 hover:text-gold-500 cursor-pointer transition">
+                ${p.name}
+              </h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${p.subcategory} • ${p.id}</p>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-white/5 flex items-baseline justify-between gap-2">
+              <div class="flex items-baseline gap-2">
+                <span class="text-base font-bold text-slate-900 dark:text-white">${formatINR(p.price)}</span>
+                <span class="text-xs text-slate-400 line-through">${formatINR(p.mrp)}</span>
+              </div>
+              <span class="text-[10px] font-medium ${p.stockCount < 8 ? 'text-rose-500' : 'text-emerald-500'}">${p.stock}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       7. PAGINATION COMPONENT
+       ========================================================================= */
+    function renderPagination(currentPage, totalPages, onPageFnName) {
+      if (totalPages <= 1) return '';
+      let pages = [];
+      const start = Math.max(1, currentPage - 2);
+      const end = Math.min(totalPages, currentPage + 2);
+
+      if (start > 1) pages.push(1);
+      if (start > 2) pages.push('...');
+      for (let i = start; i <= end; i++) pages.push(i);
+      if (end < totalPages - 1) pages.push('...');
+      if (end < totalPages) pages.push(totalPages);
+
+      return `
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <button ${currentPage === 1 ? 'disabled' : ''} onclick="${onPageFnName}(${currentPage - 1})"
+            class="px-3.5 py-2 rounded-xl text-sm font-medium border border-slate-200 dark:border-white/10 disabled:opacity-40 hover:border-gold-500 transition">
+            Prev
+          </button>
+          ${pages.map(p => p === '...'
+            ? `<span class="px-2 text-slate-400">...</span>`
+            : `<button onclick="${onPageFnName}(${p})"
+                class="w-10 h-10 rounded-xl text-sm font-semibold transition ${p === currentPage
+                  ? 'bg-gold-500 text-obsidian-950 shadow-lg shadow-gold-500/25'
+                  : 'border border-slate-200 dark:border-white/10 hover:border-gold-500'}">
+                ${p}
+              </button>`
+          ).join('')}
+          <button ${currentPage === totalPages ? 'disabled' : ''} onclick="${onPageFnName}(${currentPage + 1})"
+            class="px-3.5 py-2 rounded-xl text-sm font-medium border border-slate-200 dark:border-white/10 disabled:opacity-40 hover:border-gold-500 transition">
+            Next
+          </button>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       8. PAGE 1: HOME PAGE
+       ========================================================================= */
+    function renderHomePage() {
+      const trending = PRODUCTS.filter(p => p.rating >= 4.7).slice(0, 8);
+      const flashDeals = PRODUCTS.filter(p => p.discount >= 55).slice(0, 4);
+
+      const categoryCards = [
+        { title: "Men's Atelier", sub: "200+ Styles", page: "men", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" },
+        { title: "Women's Couture", sub: "200+ Styles", page: "women", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80" },
+        { title: "Kids & Family", sub: "150+ Styles", page: "kids", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80" },
+        { title: "Electronics", sub: "125+ Gadgets", page: "electronics", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" },
+        { title: "Home & Living", sub: "125+ Pieces", page: "home-living", img: "https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=600&q=80" },
+        { title: "Flash Sale", sub: "Up to 75% OFF", page: "flash-sale", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" }
+      ];
+
+      return `
+        <!-- CINEMATIC LUXURY HERO -->
+        <section class="hero-luxury-bg text-white py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-gold-500/20">
+          <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/30 text-gold-300 text-xs font-semibold tracking-wider uppercase">
+                <span>✦</span> Autumn / Winter 2026 Collection
+              </div>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12]">
+                Redefining Modern <span class="text-gold-gradient italic">Indian Luxury</span>
+              </h1>
+              <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                Explore over <strong class="text-white">1,200+ curated products</strong> spanning bespoke couture, heritage ethnic wear, fine timepieces, cutting-edge electronics, and artisanal home living.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button onclick="navigateTo('shop')"
+                  class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-obsidian-950 font-bold text-sm shadow-xl shadow-gold-500/25 transition">
+                  Explore 1,200+ Products →
+                </button>
+                <button onclick="navigateTo('flash-sale')"
+                  class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm backdrop-blur-md transition">
+                  Flash Sale (Up to 75% Off)
+                </button>
+              </div>
+
+              <!-- Live Stats Strip -->
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                <div>
+                  <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">1,200+</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Curated Products</div>
+                </div>
+                <div>
+                  <div class="font-serif text-2xl sm:text-3xl font-bold text-white">8</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Luxury Categories</div>
+                </div>
+                <div>
+                  <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">4.9★</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Verified Rating</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Right Collage -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+              <div onclick="navigateTo('women')" class="cursor-pointer group relative rounded-2xl overflow-hidden aspect-[3/4] border border-white/15 shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80" alt="Women Couture"
+                  onerror="imgFallback(this, 'Couture')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent flex items-end p-4">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest text-gold-400">Signature</span>
+                    <p class="font-serif text-lg font-semibold">Women's Couture</p>
+                  </div>
+                </div>
+              </div>
+              <div onclick="navigateTo('men')" class="cursor-pointer group relative rounded-2xl overflow-hidden aspect-[3/4] border border-white/15 shadow-2xl mt-8">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Men Atelier"
+                  onerror="imgFallback(this, 'Men Atelier')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-transparent to-transparent flex items-end p-4">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest text-gold-400">Bespoke</span>
+                    <p class="font-serif text-lg font-semibold">Men's Atelier</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CATEGORY SHOWCASE -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="flex items-end justify-between mb-8">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-gold-500 font-semibold">Curated Worlds</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Shop by Department</h2>
+            </div>
+            <button onclick="navigateTo('shop')" class="text-sm font-semibold text-gold-500 hover:underline">View All 1,200+ →</button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            ${categoryCards.map(c => `
+              <div onclick="navigateTo('${c.page}')" class="group cursor-pointer relative rounded-2xl overflow-hidden aspect-[4/5] border border-slate-200 dark:border-white/10 shadow-md">
+                <img src="${c.img}" alt="${c.title}" onerror="imgFallback(this, '${c.title}')"
+                  class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/20 to-transparent flex flex-col justify-end p-4 text-white">
+                  <span class="text-[10px] text-gold-400 uppercase tracking-wider font-semibold">${c.sub}</span>
+                  <h3 class="font-serif text-base font-bold">${c.title}</h3>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- FLASH SALE BANNER + PREVIEW -->
+        <section class="luxury-grid-pattern bg-slate-100/80 dark:bg-obsidian-900/70 border-y border-slate-200 dark:border-white/10 py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 text-rose-500 text-xs font-bold uppercase">
+                  ⚡ Limited Time Flash Sale
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">Hot Deals — Up to 75% Off</h2>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="px-4 py-2 rounded-xl bg-obsidian-950 text-gold-400 font-mono text-sm font-bold border border-gold-500/30" id="home-countdown">
+                  Ends in 05h : 42m : 19s
+                </div>
+                <button onclick="navigateTo('flash-sale')" class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold transition">
+                  Shop All Deals
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${flashDeals.map(renderProductCard).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- TRENDING NOW -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="flex items-end justify-between mb-8">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-gold-500 font-semibold">Most Coveted</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Trending at Mayank</h2>
+            </div>
+            <button onclick="navigateTo('shop')" class="text-sm font-semibold text-gold-500 hover:underline">Explore All →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${trending.map(renderProductCard).join('')}
+          </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div class="rounded-3xl bg-gradient-to-br from-obsidian-900 to-obsidian-950 text-white p-8 sm:p-12 border border-gold-500/20">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+              <span class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">Client Stories</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Trusted by Discerning Shoppers</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${[
+                { name: "Aarav Sharma", city: "Mumbai", text: "The Royal Silk Kurta and tailored blazer exceeded every expectation. Packaging felt like a true luxury boutique." },
+                { name: "Ananya Verma", city: "New Delhi", text: "Ordered a Banarasi saree and a structured tote. Fast delivery and genuine craftsmanship—Mayank is my go-to now." },
+                { name: "Rohan Deshmukh", city: "Indore", text: "Incredible catalog! From ANC headphones to Egyptian cotton bedding, everything arrived on time with zero hassle." }
+              ].map(t => `
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-gold-400 text-sm mb-3">★★★★★</div>
+                  <p class="text-sm text-slate-300 leading-relaxed mb-4">"${t.text}"</p>
+                  <div class="text-xs font-semibold text-white">${t.name} <span class="text-slate-400 font-normal">• ${t.city}</span></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       9. PAGE 2: ALL PRODUCTS SHOP (1,200+ PRODUCTS WITH FILTERS & PAGINATION)
+       ========================================================================= */
+    function getFilteredShopProducts() {
+      const f = state.shopFilters;
+      let list = PRODUCTS.filter(p => {
+        if (f.category !== 'All' && p.category !== f.category) return false;
+        if (f.subcategory !== 'All' && p.subcategory !== f.subcategory) return false;
+        if (p.price > f.maxPrice) return false;
+        if (p.discount < f.minDiscount) return false;
+        if (f.search) {
+          const q = f.search.toLowerCase();
+          const match = p.name.toLowerCase().includes(q) ||
+                        p.brand.toLowerCase().includes(q) ||
+                        p.category.toLowerCase().includes(q) ||
+                        p.subcategory.toLowerCase().includes(q) ||
+                        p.id.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      if (f.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (f.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (f.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else if (f.sort === 'discount') list.sort((a, b) => b.discount - a.discount);
+
+      return list;
+    }
+
+    function updateShopFilter(key, value) {
+      state.shopFilters[key] = value;
+      if (key === 'category') state.shopFilters.subcategory = 'All';
+      state.shopFilters.page = 1;
+      renderPage();
+    }
+
+    function setShopPage(p) {
+      state.shopFilters.page = p;
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetShopFilters() {
+      state.shopFilters = {
+        search: '', category: 'All', subcategory: 'All',
+        maxPrice: 30000, minDiscount: 0, sort: 'featured', page: 1, perPage: 24
+      };
+      renderPage();
+    }
+
+    function renderShopPage() {
+      const f = state.shopFilters;
+      const filtered = getFilteredShopProducts();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / f.perPage));
+      const safePage = Math.min(f.page, totalPages);
+      const startIdx = (safePage - 1) * f.perPage;
+      const pageItems = filtered.slice(startIdx, startIdx + f.perPage);
+
+      const categories = ['All', ...CATEGORY_CONFIG.map(c => c.category)];
+      const activeCatObj = CATEGORY_CONFIG.find(c => c.category === f.category);
+      const subcategories = activeCatObj ? ['All', ...activeCatObj.subcategories.map(s => s.name)] : ['All'];
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-slate-200 dark:border-white/10">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-gold-500 font-semibold">Complete Catalog</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">All Products</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Showing <strong>${filtered.length.toLocaleString('en-IN')}</strong> of 1,200 curated items (Page ${safePage} of ${totalPages})
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <input type="text" value="${f.search}" placeholder="Filter by name, brand, ID..."
+                oninput="updateShopFilter('search', this.value)"
+                class="px-4 py-2.5 text-sm rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500 w-full sm:w-60" />
+
+              <select onchange="updateShopFilter('sort', this.value)"
+                class="px-4 py-2.5 text-sm rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500">
+                <option value="featured" ${f.sort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+                <option value="price-asc" ${f.sort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                <option value="price-desc" ${f.sort === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+                <option value="rating" ${f.sort === 'rating' ? 'selected' : ''}>Top Rated</option>
+                <option value="discount" ${f.sort === 'discount' ? 'selected' : ''}>Biggest Discount</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Sidebar Filters -->
+            <aside class="lg:col-span-3 space-y-6">
+              <div class="p-5 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 space-y-6">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-serif font-bold text-lg">Filters</h3>
+                  <button onclick="resetShopFilters()" class="text-xs text-gold-500 hover:underline">Reset All</button>
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                  <label class="block text-xs uppercase tracking-wider font-semibold text-slate-500 mb-2.5">Category</label>
+                  <div class="space-y-1.5">
+                    ${categories.map(cat => `
+                      <button onclick="updateShopFilter('category', '${cat.replace(/'/g, "\\'")}')"
+                        class="w-full text-left px-3 py-2 rounded-xl text-sm transition ${f.category === cat
+                          ? 'bg-gold-500 text-obsidian-950 font-semibold'
+                          : 'hover:bg-slate-100 dark:hover:bg-white/5'}">
+                        ${cat}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Subcategory Filter -->
+                ${subcategories.length > 1 ? `
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-slate-500 mb-2.5">Subcategory</label>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${subcategories.map(sub => `
+                        <button onclick="updateShopFilter('subcategory', '${sub.replace(/'/g, "\\'")}')"
+                          class="px-3 py-1.5 rounded-lg text-xs font-medium border transition ${f.subcategory === sub
+                            ? 'bg-gold-500/20 border-gold-500 text-gold-500'
+                            : 'border-slate-200 dark:border-white/10 hover:border-gold-500/50'}">
+                          ${sub}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- Max Price Slider -->
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-2">
+                    <span class="uppercase tracking-wider text-slate-500">Max Price</span>
+                    <span class="text-gold-500">${formatINR(f.maxPrice)}</span>
+                  </div>
+                  <input type="range" min="1000" max="30000" step="500" value="${f.maxPrice}"
+                    onchange="updateShopFilter('maxPrice', Number(this.value))"
+                    class="w-full accent-gold-500 cursor-pointer" />
+                </div>
+
+                <!-- Discount Filter -->
+                <div>
+                  <label class="block text-xs uppercase tracking-wider font-semibold text-slate-500 mb-2.5">Minimum Discount</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${[0, 20, 40, 60].map(d => `
+                      <button onclick="updateShopFilter('minDiscount', ${d})"
+                        class="py-2 rounded-xl text-xs font-semibold border transition ${f.minDiscount === d
+                          ? 'bg-gold-500 text-obsidian-950 border-gold-500'
+                          : 'border-slate-200 dark:border-white/10 hover:border-gold-500/50'}">
+                        ${d === 0 ? 'Any' : d + '% & Above'}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="lg:col-span-9">
+              ${pageItems.length === 0 ? `
+                <div class="text-center py-20 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10">
+                  <p class="font-serif text-xl font-bold mb-2">No matching products found</p>
+                  <p class="text-sm text-slate-500 mb-5">Try adjusting your filters or search query.</p>
+                  <button onclick="resetShopFilters()" class="px-5 py-2.5 rounded-xl bg-gold-500 text-obsidian-950 font-semibold text-sm">Reset Filters</button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                  ${pageItems.map(renderProductCard).join('')}
+                </div>
+                ${renderPagination(safePage, totalPages, 'setShopPage')}
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       10. PAGES 3–8: DEDICATED CATEGORY STORES & FLASH SALE PAGE
+       ========================================================================= */
+    const DEPARTMENT_META = {
+      men: {
+        title: "Men's Atelier",
+        subtitle: "Tailored shirts, heritage kurtas, structured blazers, and selvedge denim crafted for modern gentlemen.",
+        category: "Men's Fashion",
+        accent: "from-slate-900 via-obsidian-900 to-indigo-950"
+      },
+      women: {
+        title: "Women's Couture",
+        subtitle: "Handwoven Banarasi sarees, satin evening gowns, silk blouses, and luxury leather handbags.",
+        category: "Women's Fashion",
+        accent: "from-rose-950 via-obsidian-900 to-purple-950"
+      },
+      kids: {
+        title: "Kids & Family",
+        subtitle: "Soft organic cottons, festive ethnic sets, and matching family collections designed for comfort.",
+        category: "Kids & Family",
+        accent: "from-emerald-950 via-obsidian-900 to-teal-950"
+      },
+      electronics: {
+        title: "Electronics & Gadgets",
+        subtitle: "Studio-grade ANC headphones, AMOLED smartwatches, and precision tech accessories.",
+        category: "Electronics & Gadgets",
+        accent: "from-blue-950 via-obsidian-900 to-cyan-950"
+      },
+      'home-living': {
+        title: "Home & Living",
+        subtitle: "Sculptural brass lighting, Egyptian cotton bedding, handwoven rugs, and artisanal decor.",
+        category: "Home & Living",
+        accent: "from-amber-950 via-obsidian-900 to-stone-900"
+      },
+      'flash-sale': {
+        title: "Flash Sale & Hot Deals",
+        subtitle: "Mega 40% to 75% OFF across all luxury departments. Copy a coupon below for extra savings!",
+        category: null,
+        accent: "from-rose-950 via-obsidian-950 to-amber-950"
+      }
+    };
+
+    function setCatFilter(key, val) {
+      state.categoryPageState[key] = val;
+      state.categoryPageState.page = 1;
+      renderPage();
+    }
+
+    function setCatPage(p) {
+      state.categoryPageState.page = p;
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDepartmentPage(slug) {
+      const meta = DEPARTMENT_META[slug];
+      const cs = state.categoryPageState;
+      const isFlash = slug === 'flash-sale';
+
+      let list = isFlash
+        ? PRODUCTS.filter(p => p.discount >= 40)
+        : PRODUCTS.filter(p => p.category === meta.category);
+
+      const subList = ['All', ...new Set(list.map(p => isFlash ? p.category : p.subcategory))];
+
+      if (cs.subcategory !== 'All') {
+        list = list.filter(p => (isFlash ? p.category : p.subcategory) === cs.subcategory);
+      }
+
+      if (cs.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (cs.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (cs.sort === 'discount') list.sort((a, b) => b.discount - a.discount);
+      else if (cs.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+      const perPage = 24;
+      const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+      const safePage = Math.min(cs.page, totalPages);
+      const items = list.slice((safePage - 1) * perPage, safePage * perPage);
+
+      return `
+        <!-- Department Editorial Banner -->
+        <section class="bg-gradient-to-r ${meta.accent} text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-gold-500/20">
+          <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="text-xs uppercase tracking-[0.22em] text-gold-400 font-semibold">MAYANK Curated Store</span>
+              <h1 class="font-serif text-3xl sm:text-5xl font-bold mt-2">${meta.title}</h1>
+              <p class="text-slate-300 mt-3 text-sm sm:text-base">${meta.subtitle}</p>
+            </div>
+            ${isFlash ? `
+              <div class="flex flex-col sm:flex-row gap-3">
+                <div onclick="copyCoupon('MAYANK20')" class="cursor-pointer px-4 py-3 rounded-2xl bg-white/10 border border-gold-400/40 hover:bg-white/15 transition">
+                  <div class="text-[10px] uppercase tracking-wider text-gold-300">Flat 20% Extra Off</div>
+                  <div class="font-mono font-bold text-lg text-white">MAYANK20 📋</div>
+                </div>
+                <div onclick="copyCoupon('ROYAL500')" class="cursor-pointer px-4 py-3 rounded-2xl bg-white/10 border border-rose-400/40 hover:bg-white/15 transition">
+                  <div class="text-[10px] uppercase tracking-wider text-rose-300">₹500 Off Orders ₹2,500+</div>
+                  <div class="font-mono font-bold text-lg text-white">ROYAL500 📋</div>
+                </div>
+              </div>
+            ` : `
+              <div class="px-5 py-3 rounded-2xl bg-white/10 border border-white/15 text-center">
+                <div class="font-serif text-2xl font-bold text-gold-400">${list.length}</div>
+                <div class="text-xs text-slate-300">Products Available</div>
+              </div>
+            `}
+          </div>
+        </section>
+
+        <!-- Subcategory Pills & Sorting -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div class="flex flex-wrap gap-2">
+              ${subList.map(sub => `
+                <button onclick="setCatFilter('subcategory', '${sub.replace(/'/g, "\\'")}')"
+                  class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${cs.subcategory === sub
+                    ? 'bg-gold-500 text-obsidian-950 border-gold-500'
+                    : 'bg-white dark:bg-obsidian-900 border-slate-200 dark:border-white/10 hover:border-gold-500/50'}">
+                  ${sub}
+                </button>
+              `).join('')}
+            </div>
+
+            <select onchange="setCatFilter('sort', this.value)"
+              class="px-4 py-2.5 text-sm rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500">
+              <option value="featured" ${cs.sort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+              <option value="discount" ${cs.sort === 'discount' ? 'selected' : ''}>Biggest Discount</option>
+              <option value="price-asc" ${cs.sort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+              <option value="price-desc" ${cs.sort === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+              <option value="rating" ${cs.sort === 'rating' ? 'selected' : ''}>Top Rated</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${items.map(renderProductCard).join('')}
+          </div>
+
+          ${renderPagination(safePage, totalPages, 'setCatPage')}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       11. PAGE 9: PRODUCT DETAIL PAGE (PDP)
+       ========================================================================= */
+    function selectPdpSize(size) {
+      state.pdpSelection.size = size;
+      renderPage();
+    }
+    function selectPdpColor(color) {
+      state.pdpSelection.color = color;
+      renderPage();
+    }
+    function updatePdpQty(delta) {
+      state.pdpSelection.qty = Math.max(1, Math.min(10, state.pdpSelection.qty + delta));
+      renderPage();
+    }
+
+    function renderProductDetailPage() {
+      const p = PRODUCTS.find(item => item.id === state.selectedProductId) || PRODUCTS[0];
+      const isWished = state.wishlist.includes(p.id);
+      const related = PRODUCTS.filter(item => item.category === p.category && item.id !== p.id).slice(0, 4);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <!-- Breadcrumb -->
+          <div class="flex items-center gap-2 text-xs text-slate-500 mb-6">
+            <button onclick="navigateTo('home')" class="hover:text-gold-500">Home</button>
+            <span>/</span>
+            <button onclick="navigateTo('shop')" class="hover:text-gold-500">${p.category}</button>
+            <span>/</span>
+            <span class="text-slate-800 dark:text-slate-200 font-medium">${p.name}</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Left Image -->
+            <div class="lg:col-span-6">
+              <div class="relative rounded-3xl overflow-hidden bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 aspect-[4/5] shadow-xl">
+                <img src="${p.image}" alt="${p.name}" onerror="imgFallback(this, '${p.name.replace(/'/g, '')}')"
+                  class="w-full h-full object-cover" />
+                <span class="absolute top-4 left-4 px-3 py-1.5 rounded-xl bg-obsidian-950/85 text-gold-400 text-xs font-bold border border-gold-500/30">
+                  ${p.discount}% OFF
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Details -->
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs uppercase tracking-[0.2em] text-gold-500 font-bold">${p.brand}</span>
+                  <span class="text-xs text-slate-400 font-mono">${p.id}</span>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-2">${p.name}</h1>
+                <div class="flex items-center gap-3 mt-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-xs font-bold">★ ${p.rating}</span>
+                  <span class="text-sm text-slate-500">${p.reviews} Verified Reviews</span>
+                  <span class="text-xs font-semibold ${p.stockCount < 8 ? 'text-rose-500' : 'text-emerald-500'}">• ${p.stock}</span>
+                </div>
+              </div>
+
+              <!-- Price -->
+              <div class="p-4 rounded-2xl bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 flex items-baseline gap-3">
+                <span class="text-3xl font-bold text-slate-900 dark:text-white">${formatINR(p.price)}</span>
+                <span class="text-base text-slate-400 line-through">${formatINR(p.mrp)}</span>
+                <span class="text-sm font-bold text-emerald-500">Save ${formatINR(p.mrp - p.price)}</span>
+              </div>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.description}</p>
+
+              <!-- Color Picker -->
+              <div>
+                <label class="block text-xs uppercase tracking-wider font-semibold text-slate-500 mb-2">
+                  Color: <span class="text-slate-900 dark:text-white">${state.pdpSelection.color}</span>
+                </label>
+                <div class="flex items-center gap-2.5">
+                  ${p.colors.map(c => `
+                    <button onclick="selectPdpColor('${c.name}')" title="${c.name}"
+                      class="w-9 h-9 rounded-full border-2 flex items-center justify-center transition ${state.pdpSelection.color === c.name ? 'border-gold-500 scale-110' : 'border-transparent'}">
+                      <span class="w-7 h-7 rounded-full border border-white/20" style="background:${c.hex}"></span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Size Picker -->
+              <div>
+                <label class="block text-xs uppercase tracking-wider font-semibold text-slate-500 mb-2">Select Size / Variant</label>
+                <div class="flex flex-wrap gap-2">
+                  ${p.sizes.map(s => `
+                    <button onclick="selectPdpSize('${s}')"
+                      class="px-4 py-2 rounded-xl text-sm font-semibold border transition ${state.pdpSelection.size === s
+                        ? 'bg-gold-500 text-obsidian-950 border-gold-500'
+                        : 'border-slate-200 dark:border-white/10 hover:border-gold-500'}">
+                      ${s}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Quantity & Action Buttons -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <div class="flex items-center rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-obsidian-900">
+                  <button onclick="updatePdpQty(-1)" class="px-4 py-3 text-lg font-bold hover:text-gold-500">−</button>
+                  <span class="px-3 font-semibold text-sm">${state.pdpSelection.qty}</span>
+                  <button onclick="updatePdpQty(1)" class="px-4 py-3 text-lg font-bold hover:text-gold-500">+</button>
+                </div>
+
+                <button onclick="addToCart('${p.id}', ${state.pdpSelection.qty}, '${state.pdpSelection.size}', '${state.pdpSelection.color}')"
+                  class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-obsidian-950 font-bold text-sm shadow-lg shadow-gold-500/20 transition">
+                  Add to Bag — ${formatINR(p.price * state.pdpSelection.qty)}
+                </button>
+
+                <button onclick="toggleWishlist('${p.id}')"
+                  class="p-3.5 rounded-xl border border-slate-200 dark:border-white/15 hover:border-rose-500 transition">
+                  <svg class="w-5 h-5 ${isWished ? 'text-rose-500 fill-rose-500' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Specifications -->
+              <div class="pt-6 border-t border-slate-200 dark:border-white/10">
+                <h3 class="font-serif font-bold text-lg mb-3">Specifications</h3>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                  ${p.specs.map(s => `<li class="flex items-center gap-2"><span class="text-gold-500">✦</span> ${s}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Products -->
+          <div class="mt-16 pt-12 border-t border-slate-200 dark:border-white/10">
+            <h2 class="font-serif text-2xl font-bold mb-6">You May Also Like</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${related.map(renderProductCard).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       12. PAGE 10: WISHLIST PAGE
+       ========================================================================= */
+    function renderWishlistPage() {
+      const items = state.wishlist.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="mb-8">
+            <span class="text-xs uppercase tracking-[0.2em] text-gold-500 font-semibold">Saved Favorites</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">My Wishlist (${items.length})</h1>
+          </div>
+
+          ${items.length === 0 ? `
+            <div class="text-center py-20 rounded-3xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10">
+              <div class="text-4xl mb-4">♡</div>
+              <h2 class="font-serif text-2xl font-bold mb-2">Your wishlist is empty</h2>
+              <p class="text-sm text-slate-500 mb-6">Save your favorite luxury finds to revisit them anytime.</p>
+              <button onclick="navigateTo('shop')" class="px-6 py-3 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-sm">Explore Products</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${items.map(p => `
+                <div class="bg-white dark:bg-obsidian-900 rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col">
+                  <div class="aspect-[4/5] relative cursor-pointer" onclick="navigateTo('product', '${p.id}')">
+                    <img src="${p.image}" alt="${p.name}" onerror="imgFallback(this, '${p.name.replace(/'/g, '')}')" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-4 flex-1 flex flex-col justify-between">
+                    <div>
+                      <span class="text-[11px] uppercase text-gold-500 font-semibold">${p.brand}</span>
+                      <h3 class="font-medium text-sm mt-0.5 line-clamp-1">${p.name}</h3>
+                      <div class="mt-2 font-bold text-base">${formatINR(p.price)}</div>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                      <button onclick="addToCart('${p.id}'); toggleWishlist('${p.id}')"
+                        class="flex-1 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-semibold text-xs transition">
+                        Move to Bag
+                      </button>
+                      <button onclick="toggleWishlist('${p.id}')"
+                        class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs hover:text-rose-500 transition">
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       13. PAGE 11: SHOPPING CART & CHECKOUT PAGE
+       ========================================================================= */
+    function applyCouponCode() {
+      const input = document.getElementById('coupon-input');
+      if (!input) return;
+      const code = input.value.trim().toUpperCase();
+      if (code === 'MAYANK20') {
+        state.coupon = { code: 'MAYANK20', type: 'percent', value: 20 };
+        showToast('Coupon MAYANK20 applied: 20% OFF!');
+      } else if (code === 'ROYAL500') {
+        state.coupon = { code: 'ROYAL500', type: 'flat', value: 500 };
+        showToast('Coupon ROYAL500 applied: ₹500 OFF!');
+      } else {
+        showToast('Invalid coupon. Try MAYANK20 or ROYAL500.', 'error');
+        return;
+      }
+      renderPage();
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      const orderId = 'MYK-ORD-' + Math.floor(100000 + Math.random() * 900000);
+      const name = document.getElementById('chk-name').value.trim();
+      state.orderSuccess = { orderId, name };
+      state.cart = [];
+      state.coupon = null;
+      saveState();
+      showToast(`Order ${orderId} confirmed!`);
+      renderPage();
+    }
+
+    function renderCartPage() {
+      if (state.orderSuccess) {
+        return `
+          <div class="max-w-2xl mx-auto px-4 py-16 text-center">
+            <div class="p-10 rounded-3xl bg-white dark:bg-obsidian-900 border border-gold-500/40 shadow-2xl">
+              <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mb-5">✓</div>
+              <span class="text-xs uppercase tracking-widest text-gold-500 font-bold">Order Confirmed</span>
+              <h1 class="font-serif text-3xl font-bold mt-2">Thank You, ${state.orderSuccess.name}!</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-3">
+                Your luxury order has been placed and is being prepared at our atelier.
+              </p>
+              <div class="my-6 p-4 rounded-2xl bg-slate-100 dark:bg-obsidian-800 font-mono text-lg font-bold text-gold-500">
+                Order ID: ${state.orderSuccess.orderId}
+              </div>
+              <button onclick="navigateTo('home')" class="px-7 py-3 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-sm">
+                Continue Shopping
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const detailedCart = state.cart.map((item, idx) => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        return prod ? { ...item, prod, idx } : null;
+      }).filter(Boolean);
+
+      const subtotal = detailedCart.reduce((s, i) => s + i.prod.price * i.qty, 0);
+      let discountAmt = 0;
+      if (state.coupon) {
+        discountAmt = state.coupon.type === 'percent'
+          ? Math.round(subtotal * (state.coupon.value / 100))
+          : Math.min(subtotal, state.coupon.value);
+      }
+      const afterDiscount = Math.max(0, subtotal - discountAmt);
+      const gst = Math.round(afterDiscount * 0.12);
+      const shipping = afterDiscount >= 1999 || afterDiscount === 0 ? 0 : 149;
+      const grandTotal = afterDiscount + gst + shipping;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="mb-8">
+            <span class="text-xs uppercase tracking-[0.2em] text-gold-500 font-semibold">Your Bag</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Shopping Cart &amp; Checkout</h1>
+          </div>
+
+          ${detailedCart.length === 0 ? `
+            <div class="text-center py-20 rounded-3xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10">
+              <h2 class="font-serif text-2xl font-bold mb-2">Your shopping bag is empty</h2>
+              <p class="text-sm text-slate-500 mb-6">Discover 1,200+ luxury pieces waiting for you.</p>
+              <button onclick="navigateTo('shop')" class="px-6 py-3 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-sm">Start Shopping</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- Cart Items -->
+              <div class="lg:col-span-7 space-y-4">
+                ${detailedCart.map(item => `
+                  <div class="p-4 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 flex gap-4 items-center">
+                    <img src="${item.prod.image}" alt="${item.prod.name}" onerror="imgFallback(this, '${item.prod.name.replace(/'/g, '')}')"
+                      onclick="navigateTo('product', '${item.prod.id}')"
+                      class="w-20 h-24 rounded-xl object-cover cursor-pointer shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <span class="text-[10px] uppercase text-gold-500 font-bold">${item.prod.brand}</span>
+                      <h3 class="font-semibold text-sm truncate">${item.prod.name}</h3>
+                      <p class="text-xs text-slate-500 mt-0.5">Size: ${item.size} • Color: ${item.color}</p>
+                      <div class="mt-2 font-bold text-sm">${formatINR(item.prod.price)}</div>
+                    </div>
+                    <div class="flex flex-col items-end gap-2">
+                      <div class="flex items-center rounded-xl border border-slate-200 dark:border-white/10">
+                        <button onclick="updateCartQty(${item.idx}, -1)" class="px-2.5 py-1 font-bold hover:text-gold-500">−</button>
+                        <span class="px-2 text-xs font-semibold">${item.qty}</span>
+                        <button onclick="updateCartQty(${item.idx}, 1)" class="px-2.5 py-1 font-bold hover:text-gold-500">+</button>
+                      </div>
+                      <button onclick="removeFromCart(${item.idx})" class="text-xs text-rose-500 hover:underline">Remove</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Summary & Checkout Form -->
+              <div class="lg:col-span-5 space-y-6">
+                <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 space-y-4">
+                  <h3 class="font-serif text-xl font-bold">Order Summary</h3>
+
+                  <!-- Coupon Box -->
+                  <div class="flex gap-2">
+                    <input type="text" id="coupon-input" placeholder="Try MAYANK20 or ROYAL500"
+                      class="flex-1 px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 uppercase focus:outline-none focus:border-gold-500" />
+                    <button onclick="applyCouponCode()" class="px-4 py-2.5 rounded-xl bg-obsidian-950 dark:bg-gold-500 text-white dark:text-obsidian-950 font-semibold text-xs">
+                      Apply
+                    </button>
+                  </div>
+
+                  <div class="space-y-2 text-sm pt-2 border-t border-slate-200 dark:border-white/10">
+                    <div class="flex justify-between"><span class="text-slate-500">Subtotal</span><span>${formatINR(subtotal)}</span></div>
+                    ${discountAmt > 0 ? `<div class="flex justify-between text-emerald-500"><span>Coupon (${state.coupon.code})</span><span>-${formatINR(discountAmt)}</span></div>` : ''}
+                    <div class="flex justify-between"><span class="text-slate-500">GST (12%)</span><span>${formatINR(gst)}</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Shipping</span><span>${shipping === 0 ? 'FREE' : formatINR(shipping)}</span></div>
+                    <div class="flex justify-between font-bold text-lg pt-3 border-t border-slate-200 dark:border-white/10">
+                      <span>Total</span><span class="text-gold-500">${formatINR(grandTotal)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <form onsubmit="handleCheckout(event)" class="p-6 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 space-y-4">
+                  <h3 class="font-serif text-xl font-bold">Shipping Details</h3>
+                  <input id="chk-name" type="text" required placeholder="Full Name"
+                    class="w-full px-4 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500" />
+                  <input type="email" required placeholder="Email Address"
+                    class="w-full px-4 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500" />
+                  <input type="text" required placeholder="Delivery Address, City & PIN Code"
+                    class="w-full px-4 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500" />
+                  <select class="w-full px-4 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-obsidian-800 border border-slate-200 dark:border-white/10">
+                    <option>UPI / GPay / PhonePe</option>
+                    <option>Credit / Debit Card</option>
+                    <option>Cash on Delivery</option>
+                  </select>
+                  <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-obsidian-950 font-bold text-sm shadow-lg transition">
+                    Place Order — ${formatINR(grandTotal)}
+                  </button>
+                </form>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       14. PAGE 12: ABOUT MAYANK & CONTACT US PAGE
+       ========================================================================= */
+    function handleContactForm(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message received! Our concierge team will respond within 2 hours.');
+    }
+
+    function toggleFaq(idx) {
+      const el = document.getElementById('faq-ans-' + idx);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderAboutPage() {
+      const faqs = [
+        { q: "Are all 1,200+ products on MAYANK authentic?", a: "Yes. Every piece—from couture sarees to ANC audio gear—is sourced directly from verified ateliers and authorized luxury houses." },
+        { q: "How fast is delivery across India?", a: "We offer complimentary express shipping (2–4 business days) on all orders above ₹1,999 across 19,000+ PIN codes." },
+        { q: "What is your return & exchange policy?", a: "Enjoy hassle-free 14-day returns and instant size exchanges with doorstep pickup." },
+        { q: "Which coupon codes are currently active?", a: "Use MAYANK20 for 20% OFF your entire bag or ROYAL500 for ₹500 OFF." }
+      ];
+
+      return `
+        <section class="hero-luxury-bg text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-gold-500/20">
+          <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Our Heritage</span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold mt-2">The House of MAYANK</h1>
+            <p class="text-slate-300 mt-4 text-base sm:text-lg leading-relaxed">
+              Founded with a vision to unite India's timeless artisanal heritage with contemporary global design, MAYANK curates over 1,200+ luxury fashion, technology, and living essentials.
+            </p>
+          </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+          <!-- Flagship Boutiques -->
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-6">Flagship Boutiques</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${[
+                { city: "Mumbai", addr: "Kala Ghoda, Fort, Mumbai 400001", phone: "+91 22 4092 1100" },
+                { city: "New Delhi", addr: "Mehrauli Couture Lane, New Delhi 110030", phone: "+91 11 4188 2200" },
+                { city: "Bengaluru", addr: "Lavelle Road, Bengaluru 560001", phone: "+91 80 4211 3300" },
+                { city: "Indore", addr: "Vijay Nagar Luxury Arcade, Indore 452010", phone: "+91 731 4022 4400" }
+              ].map(s => `
+                <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10">
+                  <span class="text-xs uppercase tracking-wider text-gold-500 font-bold">Flagship Store</span>
+                  <h3 class="font-serif text-xl font-bold mt-1">${s.city}</h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">${s.addr}</p>
+                  <p class="text-xs font-mono text-gold-500 mt-3">${s.phone}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- FAQ + Contact Form -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-6 space-y-4">
+              <h2 class="font-serif text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+              ${faqs.map((f, i) => `
+                <div class="rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 overflow-hidden">
+                  <button onclick="toggleFaq(${i})" class="w-full text-left px-5 py-4 font-semibold text-sm flex items-center justify-between">
+                    <span>${f.q}</span>
+                    <span class="text-gold-500 text-lg">+</span>
+                  </button>
+                  <div id="faq-ans-${i}" class="hidden px-5 pb-4 text-sm text-slate-500 dark:text-slate-400">
+                    ${f.a}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="lg:col-span-6">
+              <form onsubmit="handleContactForm(event)" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-white/10 space-y-4">
+                <h2 class="font-serif text-2xl font-bold">Contact Concierge</h2>
+                <p class="text-sm text-slate-500">Have a styling question or bulk inquiry? Write to us.</p>
+                <input type="text" required placeholder="Your Name"
+                  class="w-full px-4 py-3 text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500" />
+                <input type="email" required placeholder="Your Email"
+                  class="w-full px-4 py-3 text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500" />
+                <textarea rows="4" required placeholder="How can we assist you?"
+                  class="w-full px-4 py-3 text-sm rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-gold-500"></textarea>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-sm transition">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       15. MASTER RENDERER & LIVE COUNTDOWN TIMER
+       ========================================================================= */
+    function renderPage() {
+      const root = document.getElementById('app-root');
+      switch (state.currentPage) {
+        case 'home': root.innerHTML = renderHomePage(); break;
+        case 'shop': root.innerHTML = renderShopPage(); break;
+        case 'men':
+        case 'women':
+        case 'kids':
+        case 'electronics':
+        case 'home-living':
+        case 'flash-sale':
+          root.innerHTML = renderDepartmentPage(state.currentPage);
+          break;
+        case 'product': root.innerHTML = renderProductDetailPage(); break;
+        case 'wishlist': root.innerHTML = renderWishlistPage(); break;
+        case 'cart': root.innerHTML = renderCartPage(); break;
+        case 'about': root.innerHTML = renderAboutPage(); break;
+        default: root.innerHTML = renderHomePage();
+      }
+    }
+
+    // Live Flash Sale Countdown Timer
+    let countdownSec = 5 * 3600 + 42 * 60 + 19;
+    setInterval(() => {
+      countdownSec = countdownSec > 0 ? countdownSec - 1 : 21600;
+      const el = document.getElementById('home-countdown');
+      if (el) {
+        const h = String(Math.floor(countdownSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((countdownSec % 3600) / 60)).padStart(2, '0');
+        const s = String(countdownSec % 60).padStart(2, '0');
+        el.textContent = `Ends in ${h}h : ${m}m : ${s}s`;
+      }
+    }, 1000);
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateHeaderBadges();
+      updateActiveNav();
+      renderPage();
+    });
+  </script>
+</body>
+</html>
